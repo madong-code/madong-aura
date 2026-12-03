@@ -3,6 +3,9 @@
   "table": {
     "columns": {
       "type": "Type",
+      "key": "Template Code",
+      "source": "Source",
+      "is_modified": "Modified",
       "title": "Template Name",
       "template_id": "External Template ID",
       "enabled": "Status",
@@ -12,9 +15,22 @@
       "updated_at": "Updated At"
     },
     "search": {
-      "type": "Type"
+      "type": "Type",
+      "key": "Template Code",
+      "source": "Source"
     },
-    "typeOptions": {
+    "modified": "Modified",
+    "restore": "Restore Default",
+    "preview": "Preview Render",
+    "preview_title": "Rendered Template",
+    "preview_empty": "Rendered result is empty",
+    "preview_failed": "Failed to render template",
+    "source_options": {
+      "user": "Custom",
+      "system": "System",
+      "plugin": "Plugin"
+    },
+    "type_options": {
       "system": "System",
       "sms": "SMS",
       "email": "Email",
@@ -23,9 +39,14 @@
   },
   "form": {
     "type": "Type",
+    "key": "Template Code",
+    "source": "Source",
+    "is_modified": "Seed template has been modified in admin",
     "title": "Template Name",
     "template_id": "External Template ID",
     "content_template": "Content Template",
+    "payload_template": "Webhook Payload Template (JSON)",
+    "payload_template_placeholder": "Example: event=order.paid, data.order_no=order number",
     "button_template": "Button Template (JSON)",
     "url": "PC URL",
     "uni_url": "Mobile URL",

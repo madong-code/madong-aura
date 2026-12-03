@@ -3,6 +3,9 @@
   "table": {
     "columns": {
       "type": "模板类型",
+      "key": "模板标识",
+      "source": "来源",
+      "is_modified": "修改状态",
       "title": "模版名称",
       "template_id": "外部模板ID",
       "enabled": "状态",
@@ -12,10 +15,23 @@
       "updated_at": "更新时间"
     },
     "search": {
-      "type": "模板类型"
+      "type": "模板类型",
+      "key": "模板标识",
+      "source": "来源"
     },
-    "typeOptions": {
-      "system": "系统内",
+    "modified": "已修改",
+    "restore": "恢复默认",
+    "preview": "预览渲染",
+    "preview_title": "模板渲染结果",
+    "preview_empty": "渲染结果为空",
+    "preview_failed": "模板渲染失败",
+    "source_options": {
+      "user": "自定义",
+      "system": "系统内置",
+      "plugin": "插件内置"
+    },
+    "type_options": {
+      "system": "站内消息",
       "sms": "短信",
       "email": "邮件",
       "webhook": "Webhook"
@@ -23,9 +39,14 @@
   },
   "form": {
     "type": "模板类型",
+    "key": "模板标识",
+    "source": "来源",
+    "is_modified": "种子模板已被后台修改",
     "title": "模版名称",
     "template_id": "外部模板ID",
     "content_template": "内容模板",
+    "payload_template": "Webhook字段模板(JSON)",
+    "payload_template_placeholder": "示例：event=order.paid，data.order_no=订单号",
     "button_template": "按钮模板(JSON)",
     "url": "PC端跳转链接",
     "uni_url": "移动端跳转链接",

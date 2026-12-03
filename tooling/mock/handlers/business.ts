@@ -561,6 +561,354 @@ const WEB_SITE_CONFIG: Record<string, any> = {
   tongji_key: ''
 }
 
+/** 第三方站点登录配置：平台凭据 + 展示场景 */
+const THIRD_PARTY_CONFIG: Record<string, any> = {
+  global_enabled: 1,
+  register_verify_method: 'email',
+  platforms: [
+    {
+      key: 'qq',
+      platform: 1,
+      name: 'QQ',
+      enabled: 1,
+      app_id: '190658866',
+      app_secret: '',
+      redirect_uri: '',
+      title: 'QQ 登录',
+      icon: 'ant-design:qq-outlined',
+      color: '#12b7f5',
+      sort: 10,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: true,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'wechat',
+      platform: 2,
+      name: '微信',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: '微信登录',
+      icon: 'ant-design:wechat-outlined',
+      color: '#07c160',
+      sort: 20,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'weibo',
+      platform: 3,
+      name: '微博',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: '微博登录',
+      icon: 'ant-design:weibo-outlined',
+      color: '#e6162d',
+      sort: 30,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'douyin',
+      platform: 4,
+      name: '抖音',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: '抖音登录',
+      icon: 'ri:douyin-fill',
+      color: '#000000',
+      sort: 40,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'wechat_oa',
+      platform: 5,
+      name: '微信公众号',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: '微信公众号登录',
+      icon: 'ant-design:wechat-outlined',
+      color: '#07c160',
+      sort: 50,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'weapp',
+      platform: 6,
+      name: '微信小程序',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: '微信小程序登录',
+      icon: 'ant-design:wechat-outlined',
+      color: '#07c160',
+      sort: 60,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'gitee',
+      platform: 7,
+      name: 'Gitee',
+      enabled: 1,
+      app_id: 'd41ef6fed1a7e97bf49206870e5e78ec85aa8bcc8d8a1',
+      app_secret: '',
+      redirect_uri: '',
+      title: 'Gitee 登录',
+      icon: 'ant-design:github-outlined',
+      color: '#c71d23',
+      sort: 70,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: true,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    },
+    {
+      key: 'github',
+      platform: 8,
+      name: 'GitHub',
+      enabled: 1,
+      app_id: '',
+      app_secret: '',
+      redirect_uri: '',
+      title: 'GitHub 登录',
+      icon: 'ant-design:github-outlined',
+      color: '#24292f',
+      sort: 80,
+      web_display: 1,
+      token: '',
+      aes_key: '',
+      has_app_secret: false,
+      has_token: false,
+      has_aes_key: false,
+      is_default: true
+    }
+  ],
+  render_scenes: [
+    {
+      code: 'web_login',
+      name: '登录弹窗',
+      builtin: 1,
+      enabled: 1,
+      support_bind: 1,
+      items: [
+        {
+          platform: 1,
+          name: 'QQ',
+          enabled: 1,
+          title: 'QQ 登录',
+          icon: 'ant-design:qq-outlined',
+          color: '#12b7f5',
+          sort: 10,
+          visible: 1
+        },
+        {
+          platform: 2,
+          name: '微信',
+          enabled: 1,
+          title: '微信登录',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 20,
+          visible: 1
+        },
+        {
+          platform: 3,
+          name: '微博',
+          enabled: 1,
+          title: '微博登录',
+          icon: 'ant-design:weibo-outlined',
+          color: '#e6162d',
+          sort: 30,
+          visible: 1
+        },
+        {
+          platform: 4,
+          name: '抖音',
+          enabled: 1,
+          title: '抖音登录',
+          icon: 'ri:douyin-fill',
+          color: '#000000',
+          sort: 40,
+          visible: 1
+        },
+        {
+          platform: 5,
+          name: '微信公众号',
+          enabled: 1,
+          title: '微信公众号登录',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 50,
+          visible: 1
+        },
+        {
+          platform: 6,
+          name: '微信小程序',
+          enabled: 1,
+          title: '微信小程序登录',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 60,
+          visible: 2
+        },
+        {
+          platform: 7,
+          name: 'Gitee',
+          enabled: 1,
+          title: 'Gitee 登录',
+          icon: 'ant-design:github-outlined',
+          color: '#c71d23',
+          sort: 70,
+          visible: 1
+        },
+        {
+          platform: 8,
+          name: 'GitHub',
+          enabled: 1,
+          title: 'GitHub 登录',
+          icon: 'ant-design:github-outlined',
+          color: '#24292f',
+          sort: 80,
+          visible: 1
+        }
+      ]
+    },
+    {
+      code: 'member_bind',
+      name: '会员中心绑定',
+      builtin: 1,
+      enabled: 1,
+      support_bind: 1,
+      items: [
+        {
+          platform: 1,
+          name: 'QQ',
+          enabled: 1,
+          title: '绑定 QQ',
+          icon: 'ant-design:qq-outlined',
+          color: '#12b7f5',
+          sort: 10,
+          visible: 1
+        },
+        {
+          platform: 2,
+          name: '微信',
+          enabled: 1,
+          title: '绑定微信',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 20,
+          visible: 1
+        },
+        {
+          platform: 3,
+          name: '微博',
+          enabled: 1,
+          title: '绑定微博',
+          icon: 'ant-design:weibo-outlined',
+          color: '#e6162d',
+          sort: 30,
+          visible: 1
+        },
+        {
+          platform: 4,
+          name: '抖音',
+          enabled: 1,
+          title: '绑定抖音',
+          icon: 'ri:douyin-fill',
+          color: '#000000',
+          sort: 40,
+          visible: 1
+        },
+        {
+          platform: 5,
+          name: '微信公众号',
+          enabled: 1,
+          title: '绑定微信公众号',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 50,
+          visible: 1
+        },
+        {
+          platform: 6,
+          name: '微信小程序',
+          enabled: 1,
+          title: '绑定微信小程序',
+          icon: 'ant-design:wechat-outlined',
+          color: '#07c160',
+          sort: 60,
+          visible: 2
+        },
+        {
+          platform: 7,
+          name: 'Gitee',
+          enabled: 1,
+          title: '绑定 Gitee',
+          icon: 'ant-design:github-outlined',
+          color: '#c71d23',
+          sort: 70,
+          visible: 1
+        },
+        {
+          platform: 8,
+          name: 'GitHub',
+          enabled: 1,
+          title: '绑定 GitHub',
+          icon: 'ant-design:github-outlined',
+          color: '#24292f',
+          sort: 80,
+          visible: 1
+        }
+      ]
+    }
+  ]
+}
+
 const webRoutes: RouteDef[] = [
   {
     method: 'GET',
@@ -576,6 +924,49 @@ const webRoutes: RouteDef[] = [
         if (key in body) WEB_SITE_CONFIG[key] = body[key]
       }
       return { ...WEB_SITE_CONFIG }
+    }
+  },
+  {
+    method: 'GET',
+    pattern: '/web/site-config/third-party',
+    handler: () => structuredClone(THIRD_PARTY_CONFIG)
+  },
+  {
+    method: 'POST',
+    pattern: '/web/site-config/third-party',
+    handler: ({ body }: Ctx) => {
+      if (body.global_enabled !== undefined) {
+        THIRD_PARTY_CONFIG.global_enabled = body.global_enabled
+      }
+      if (body.register_verify_method) {
+        THIRD_PARTY_CONFIG.register_verify_method = body.register_verify_method
+      }
+      for (const [key, patch] of Object.entries(body.platforms ?? {})) {
+        const row = THIRD_PARTY_CONFIG.platforms.find((item: any) => item.key === key)
+        if (row) Object.assign(row, patch)
+      }
+      for (const [code, patch] of Object.entries(body.render_scenes ?? {})) {
+        const scene = THIRD_PARTY_CONFIG.render_scenes.find((item: any) => item.code === code)
+        if (!scene) continue
+        const itemPatches = (patch as any).items ?? {}
+        Object.assign(scene, patch, { items: scene.items })
+        for (const [platform, itemPatch] of Object.entries(itemPatches)) {
+          const item = scene.items.find((entry: any) => String(entry.platform) === String(platform))
+          if (item) Object.assign(item, itemPatch)
+        }
+      }
+      for (const key of body.reset ?? []) {
+        const row = THIRD_PARTY_CONFIG.platforms.find((item: any) => item.key === key)
+        if (row) {
+          row.app_secret = ''
+          row.token = ''
+          row.aes_key = ''
+          row.has_app_secret = false
+          row.has_token = false
+          row.has_aes_key = false
+        }
+      }
+      return structuredClone(THIRD_PARTY_CONFIG)
     }
   },
   ...crudRoutes('/web/link', WEB_LINKS, {

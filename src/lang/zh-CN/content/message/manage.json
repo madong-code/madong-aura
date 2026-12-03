@@ -14,13 +14,13 @@
       "is_enabled": "启用状态",
       "type": "模板类型"
     },
-    "typeOptions": {
-      "system": "系统内",
+    "type_options": {
+      "system": "站内消息",
       "sms": "短信",
       "email": "邮件",
       "webhook": "Webhook"
     },
-    "isEnabledOptions": {
+    "is_enabled_options": {
       "1": "启用",
       "0": "禁用"
     }

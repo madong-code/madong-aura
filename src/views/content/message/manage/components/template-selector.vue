@@ -31,16 +31,16 @@ interface SelectedItem {
 
 const TEMPLATE_TYPE_OPTIONS = [
   {
-    label: $t('content.message.manage.table.typeOptions.system'),
+    label: $t('content.message.manage.table.type_options.system'),
     value: 'system',
   },
-  { label: $t('content.message.manage.table.typeOptions.sms'), value: 'sms' },
+  { label: $t('content.message.manage.table.type_options.sms'), value: 'sms' },
   {
-    label: $t('content.message.manage.table.typeOptions.email'),
+    label: $t('content.message.manage.table.type_options.email'),
     value: 'email',
   },
   {
-    label: $t('content.message.manage.table.typeOptions.webhook'),
+    label: $t('content.message.manage.table.type_options.webhook'),
     value: 'webhook',
   },
 ];

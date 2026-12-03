@@ -14,13 +14,13 @@
       "is_enabled": "Status",
       "type": "Template Type"
     },
-    "typeOptions": {
+    "type_options": {
       "system": "System",
       "sms": "SMS",
       "email": "Email",
       "webhook": "Webhook"
     },
-    "isEnabledOptions": {
+    "is_enabled_options": {
       "1": "Enabled",
       "0": "Disabled"
     }

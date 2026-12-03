@@ -46,11 +46,11 @@ export function useCrudSchema(): CrudSchema {
             clearable: true,
             options: [
               {
-                label: $t('content.message.manage.table.isEnabledOptions.1'),
+                label: $t('content.message.manage.table.is_enabled_options.1'),
                 value: 1,
               },
               {
-                label: $t('content.message.manage.table.isEnabledOptions.0'),
+                label: $t('content.message.manage.table.is_enabled_options.0'),
                 value: 0,
               },
             ],
@@ -88,8 +88,8 @@ export function useCrudSchema(): CrudSchema {
         width: 80,
         formatter: ({ cellValue }: any) => {
           return cellValue
-            ? $t('content.message.manage.table.isEnabledOptions.1')
-            : $t('content.message.manage.table.isEnabledOptions.0');
+            ? $t('content.message.manage.table.is_enabled_options.1')
+            : $t('content.message.manage.table.is_enabled_options.0');
         },
       },
       {
@@ -137,11 +137,11 @@ export function useCrudSchema(): CrudSchema {
           componentProps: {
             options: [
               {
-                label: $t('content.message.manage.table.isEnabledOptions.1'),
+                label: $t('content.message.manage.table.is_enabled_options.1'),
                 value: 1,
               },
               {
-                label: $t('content.message.manage.table.isEnabledOptions.0'),
+                label: $t('content.message.manage.table.is_enabled_options.0'),
                 value: 0,
               },
             ],

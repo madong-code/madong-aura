@@ -110,6 +110,17 @@
   overflow: hidden;
 }
 
+/* 恢复 vxe 表格横向滚动条：全局 reset 将横向滚动条高度设为 0，
+   border--none 表格的原生滚动条会因此完全不可见 */
+.vxe-table--scroll-x-handle::-webkit-scrollbar {
+  height: 8px !important;
+}
+
+.vxe-table--scroll-x-handle::-webkit-scrollbar-thumb {
+  background-color: var(--el-border-color-darker, #c0c4cc) !important;
+  border-radius: 4px;
+}
+
 /* 已读行默认样式 */
 .vxe-row--viewed {
   color: var(--el-text-color-disabled);
