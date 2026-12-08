@@ -86,7 +86,23 @@
       "password": "请输入邮箱密码",
       "from": "请输入发件人邮箱",
       "from_name": "请输入发件人名称"
-    }
+    },
+    "test": "测试发送",
+    "test_dialog_title": "测试邮件设置",
+    "test_notice": "测试将使用当前已保存的配置，未保存的修改不会生效。",
+    "test_current": "当前配置",
+    "test_smtp": "SMTP服务器",
+    "test_from": "发件人",
+    "test_target": "测试邮箱",
+    "test_target_placeholder": "请输入测试邮箱",
+    "test_please_email": "请输入测试邮箱",
+    "test_invalid_email": "邮箱格式不正确",
+    "test_template_select": "测试模板",
+    "test_template_default": "系统默认（未选择时使用）",
+    "test_template_placeholder": "请选择邮件模板",
+    "test_send": "发送测试",
+    "test_result": "测试结果",
+    "test_success": "测试邮件已提交发送，请查看收件箱"
   },
   "sms": {
     "title": "短信设置",
@@ -101,8 +117,31 @@
       "app_id": "请输入应用ID",
       "app_key": "请输入应用密钥",
       "sign_name": "请输入签名名称",
-      "template_code": "请输入模板编码"
-    }
+      "template_code": "请输入模板编码",
+      "sdk_app_id": "请输入腾讯云短信 SDK App ID",
+      "secret_id": "请输入腾讯云 SecretId",
+      "secret_key": "请输入腾讯云 SecretKey"
+    },
+    "sdk_app_id": "SDK App ID",
+    "secret_id": "密钥 ID",
+    "secret_key": "密钥 Key",
+    "test": "测试发送",
+    "test_dialog_title": "测试短信设置",
+    "test_notice": "测试将使用当前已保存的配置，未保存的修改不会生效。",
+    "test_current": "当前配置",
+    "test_route": "当前路线",
+    "test_route_dypns": "阿里云短信 dypns",
+    "test_route_dysms": "阿里云短信 dysms",
+    "test_route_tencent": "腾讯云短信 tencent",
+    "test_template_select": "测试模板",
+    "test_template_default": "系统默认（未选择时使用）",
+    "test_template_placeholder": "请选择短信模板",
+    "test_target": "测试手机号",
+    "test_target_placeholder": "请输入测试手机号",
+    "test_please_mobile": "请输入测试手机号",
+    "test_send": "发送测试",
+    "test_result": "测试结果",
+    "test_success": "测试短信已提交发送，请查看手机"
   },
   "common": {
     "title": "通用配置",
@@ -152,5 +191,6 @@
       "edit_title": "编辑配置",
       "create_title": "新增配置"
     }
-  }
+  },
+  "cancel": "取消"
 }

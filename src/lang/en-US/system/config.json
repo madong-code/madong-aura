@@ -86,7 +86,23 @@
       "password": "Enter email password",
       "from": "Enter sender email",
       "from_name": "Enter sender name"
-    }
+    },
+    "test": "Send Test",
+    "test_dialog_title": "Test Email Settings",
+    "test_notice": "The test uses the currently saved settings. Unsaved changes will not take effect.",
+    "test_current": "Current Settings",
+    "test_smtp": "SMTP Server",
+    "test_from": "Sender",
+    "test_target": "Test Email",
+    "test_target_placeholder": "Enter test email",
+    "test_please_email": "Enter test email",
+    "test_invalid_email": "Invalid email address",
+    "test_template_select": "Test Template",
+    "test_template_default": "System default (used when none selected)",
+    "test_template_placeholder": "Select email template",
+    "test_send": "Send Test",
+    "test_result": "Result",
+    "test_success": "Test email submitted. Please check the inbox."
   },
   "sms": {
     "title": "SMS Settings",
@@ -101,8 +117,31 @@
       "app_id": "Enter App ID",
       "app_key": "Enter App Key",
       "sign_name": "Enter sign name",
-      "template_code": "Enter template code"
-    }
+      "template_code": "Enter template code",
+      "sdk_app_id": "Enter Tencent SMS SDK App ID",
+      "secret_id": "Enter Tencent Cloud SecretId",
+      "secret_key": "Enter Tencent Cloud SecretKey"
+    },
+    "sdk_app_id": "SDK App ID",
+    "secret_id": "Secret ID",
+    "secret_key": "Secret Key",
+    "test": "Send Test",
+    "test_dialog_title": "Test SMS Settings",
+    "test_notice": "The test uses the currently saved settings. Unsaved changes will not take effect.",
+    "test_current": "Current Settings",
+    "test_route": "Route",
+    "test_route_dypns": "Aliyun SMS dypns",
+    "test_route_dysms": "Aliyun SMS dysms",
+    "test_route_tencent": "Tencent SMS tencent",
+    "test_template_select": "Test Template",
+    "test_template_default": "System default (used when none selected)",
+    "test_template_placeholder": "Select SMS template",
+    "test_target": "Test Mobile",
+    "test_target_placeholder": "Enter test mobile",
+    "test_please_mobile": "Enter test mobile",
+    "test_send": "Send Test",
+    "test_result": "Result",
+    "test_success": "Test SMS submitted. Please check the phone."
   },
   "common": {
     "title": "Config Items",
@@ -152,5 +191,6 @@
       "edit_title": "Edit Config",
       "create_title": "Create Config"
     }
-  }
+  },
+  "cancel": "Cancel"
 }
