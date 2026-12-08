@@ -10,49 +10,43 @@
  *   sortable?.option('disabled', true);
  *   sortable?.destroy();
  */
-import type { Sortable, SortableOptions } from 'sortablejs';
+import type { SortableOptions } from 'sortablejs'
+import type Sortable from 'sortablejs'
 
-import { nextTick } from 'vue';
+import { nextTick } from 'vue'
 
-export type { Sortable, SortableOptions };
+export type { Sortable, SortableOptions }
 
 /** 初始化前的等待 tick 数：等待目标元素所在渲染批次完成 */
-async function waitForElement(
-  el: HTMLElement | null | undefined,
-): Promise<HTMLElement> {
+async function waitForElement(el: HTMLElement | null | undefined): Promise<HTMLElement> {
   // 最多等待数帧，避免父组件 onMounted 时子节点尚未挂载
   for (let i = 0; i < 10; i++) {
-    if (el) return el;
-    await nextTick();
+    if (el) return el
+    await nextTick()
   }
-  throw new Error(
-    '[useSortable] 目标元素不存在，请在元素挂载后再调用 initializeSortable()',
-  );
+  throw new Error('[useSortable] 目标元素不存在，请在元素挂载后再调用 initializeSortable()')
 }
 
-export function useSortable(
-  target: HTMLElement | null | undefined,
-  options: SortableOptions,
-) {
-  let instance: Sortable | null = null;
+export function useSortable(target: HTMLElement | null | undefined, options: SortableOptions) {
+  let instance: Sortable | null = null
 
   /**
    * 初始化 sortable 实例（幂等：重复调用返回已有实例）
    * 动态引入 sortablejs 以延迟加载拖拽能力
    */
   async function initializeSortable(): Promise<Sortable> {
-    if (instance) return instance;
-    const el = await waitForElement(target);
-    const { default: SortableCtor } = await import('sortablejs');
-    instance = new SortableCtor(el, options);
-    return instance;
+    if (instance) return instance
+    const el = await waitForElement(target)
+    const { default: SortableCtor } = await import('sortablejs')
+    instance = new SortableCtor(el, options)
+    return instance
   }
 
   /** 销毁实例（调用方 onBeforeUnmount 时使用） */
   function destroy(): void {
-    instance?.destroy();
-    instance = null;
+    instance?.destroy()
+    instance = null
   }
 
-  return { initializeSortable, destroy };
+  return { initializeSortable, destroy }
 }
