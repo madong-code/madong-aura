@@ -48,9 +48,13 @@ import { staticRoutes } from '../routes/staticRoutes'
 import { loadingService } from '#/core/utils/ui'
 import { useCommon } from '#/core/composables/use-common'
 import { useWorktabStore } from '@/store/modules/worktab'
+import { useMenuBadgeStore } from '@/store/modules/menu-badge'
 import { fetchGetUserInfo } from '@/api/auth'
 import { getAccessCodesApi } from '@/api'
 import { useAccessStore, useUserStore as useCoreUserStore } from '#/core/stores'
+import { useMenuBadgePush } from '#/hooks/use-menu-badge-push'
+import { extractBadgesFromMenus } from '#/utils/menu-badge'
+import { applyBadgesToMenuList, startBadgeApplier } from '#/utils/menu-badge-applier'
 import { RouteRegistry, MenuProcessor, IframeRouteManager, RoutePermissionValidator } from '../core'
 
 // 路由注册器实例
@@ -299,6 +303,13 @@ async function handleDynamicRoutes(
     // 6. 保存 iframe 路由
     IframeRouteManager.getInstance().save()
 
+    // 6.1 初始化菜单徽标：从后端菜单提取初始值，监听推送并写回菜单树
+    const badgeStore = useMenuBadgeStore()
+    badgeStore.initBadges(extractBadgesFromMenus(menuList))
+    startBadgeApplier()
+    applyBadgesToMenuList(badgeStore.badges)
+    useMenuBadgePush()
+
     // 7. 验证工作标签页
     useWorktabStore().validateWorktabs(router)
 
@@ -439,8 +450,8 @@ function handleRootPathRedirect(to: RouteLocationNormalized, next: NavigationGua
  */
 function isUnauthorizedError(error: unknown): boolean {
   const e = error as {
-    code?: number;
-    response?: { status?: number; data?: { code?: number } };
+    code?: number
+    response?: { status?: number; data?: { code?: number } }
   }
   const response = e?.response
   // request-client 在非 2xx 时抛的是纯响应体 {code, msg, data}（无 response 属性），
