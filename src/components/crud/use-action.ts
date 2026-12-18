@@ -21,10 +21,25 @@ import { computed } from 'vue';
 
 import { $t } from '#/locales';
 
+/** 行操作平铺默认上限：超过此数量自动将多余按钮收入「更多」下拉 */
+export const AUTO_COLLAPSE_DEFAULT = 1;
+
 // useAction 所需的最小 API 接口
 interface UseActionApi {
   executeBatchRemove: () => void;
   executeRemove: (row: any) => void;
+}
+
+/**
+ * 解析 maxVisibleActions 的生效值：
+ * - undefined → 使用 AUTO_COLLAPSE_DEFAULT（默认 1），自动分流开启
+ * - 0 或负数 → 显式关闭自动分流，所有按钮平铺显示
+ * - 正整数 → 使用该值作为平铺上限
+ */
+export function resolveMaxVisibleActions(max: number | undefined): number | undefined {
+  if (max === undefined) return AUTO_COLLAPSE_DEFAULT;
+  if (max <= 0) return undefined; // 显式关闭
+  return max;
 }
 
 export function useAction(
@@ -47,8 +62,7 @@ export function useAction(
       hasView: crudSchema.hasView ?? false,
       hasRemove: crudSchema.hasRemove ?? true,
       tree: crudSchema.tree,
-      // 行操作按钮默认平铺 2 个，超出自动并入「更多」下拉（页面可显式覆盖）
-      maxVisibleActions: crudSchema.maxVisibleActions ?? 2,
+      maxVisibleActions: crudSchema.maxVisibleActions,
     };
   });
 
@@ -342,7 +356,7 @@ export function useAction(
 
   // 行操作平铺上限：超出部分自动并入「更多」下拉（行级 auth/ifShow 过滤在渲染层仍然生效）
   const visibleTableActions = computed(() => {
-    const max = tableConfig.value.maxVisibleActions;
+    const max = resolveMaxVisibleActions(tableConfig.value.maxVisibleActions);
     const list = tableActions.value;
     if (!max || list.length <= max) return list;
     return [...list]
@@ -351,7 +365,7 @@ export function useAction(
   });
 
   const mergedDropDownActions = computed(() => {
-    const max = tableConfig.value.maxVisibleActions;
+    const max = resolveMaxVisibleActions(tableConfig.value.maxVisibleActions);
     const list = tableActions.value;
     if (!max || list.length <= max) return dropDownActions.value;
     const extra = [...list]

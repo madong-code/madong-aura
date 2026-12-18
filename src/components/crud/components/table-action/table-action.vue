@@ -43,6 +43,16 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  /** 「更多」按钮文字，默认走 i18n */
+  moreText: {
+    type: String,
+    default: '',
+  },
+  /** 「更多」下拉触发方式，hover / click */
+  dropdownTrigger: {
+    type: String as PropType<'hover' | 'click'>,
+    default: 'hover',
+  },
 });
 
 const emit = defineEmits<{
@@ -304,12 +314,12 @@ const handleRef = (e: any, index: number) => {
 
     <ElDropdown
       v-if="getDropdownList.length > 0"
-      trigger="hover"
+      :trigger="dropdownTrigger"
       @command="handleCommand"
     >
       <slot name="more">
         <ElButton link type="primary">
-          {{ $t('components.crud.action.more') }}
+          {{ moreText || $t('components.crud.action.more') }}
           <template #icon>
             <Icon icon="ant-design:bars-outlined" />
           </template>

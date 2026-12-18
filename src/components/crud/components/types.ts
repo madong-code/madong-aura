@@ -439,7 +439,12 @@ export interface TableConfig {
   tableActions?: ActionItem[];
   /** 表格行下拉操作 */
   dropDownActions?: ActionItem[];
-  /** 行操作平铺按钮上限，超出部分自动并入「更多」下拉（不设置则不限制） */
+  /**
+   * 行操作平铺按钮上限，超出部分自动并入「更多」下拉。
+   * - 默认值 1：最多平铺 1 个按钮，其余自动进「更多」
+   * - 显式 0 或负数：关闭自动分流，所有按钮平铺显示
+   * - 正整数：使用该值作为平铺上限（如 3 表示最多平铺 3 个）
+   */
   maxVisibleActions?: number;
   /** 工具栏操作按钮 */
   toolbarActions?: ActionItem[];
