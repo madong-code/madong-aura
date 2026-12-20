@@ -53,6 +53,8 @@ export interface RouteMeta extends Record<string | number | symbol, unknown> {
   isAuthButton?: boolean
   /** 权限标识 */
   authMark?: string
+  /** 原始菜单 code；同名路由按路径重命名后保留，供按 code 导航使用 */
+  permissionCode?: string
   /** 父级路径 */
   parentPath?: string
 }

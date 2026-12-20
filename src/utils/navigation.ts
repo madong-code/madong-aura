@@ -12,6 +12,12 @@ function extractPath(target: string): string {
   return (noHash.split('?')[0] ?? '') || '/';
 }
 
+/** 按 code 找到已注册路由；同名去重后原始 code 保存在 meta.permissionCode */
+function resolveRouteNameByCode(code: string) {
+  if (router.hasRoute(code)) return code
+  return router.getRoutes().find((route) => route.meta?.permissionCode === code)?.name
+}
+
 /**
  * 判断导航目标是否为外部链接
  */
@@ -27,7 +33,7 @@ export function isExternalLink(target: string): boolean {
  * - 内部路径：先按用户菜单树精确匹配（accessStore.getMenuByPath）；
  *   再按 router.resolve 兜底（覆盖 hideInMenu、带动态参数的隐藏路由），
  *   排除 404 兜底路由 —— 未注册即视为当前用户菜单中不存在
- * - 非 / 开头且非外链：按路由 name（code）判断 router.hasRoute
+ * - 非 / 开头且非外链：按路由 name（code）判断，兼容同名去重后保存在 meta.permissionCode 的原始 code
  */
 export function canAccessRoute(target: string): boolean {
   if (!target) return false;
@@ -37,7 +43,7 @@ export function canAccessRoute(target: string): boolean {
 
   // 非路径格式：按路由 name（code）处理
   if (!target.startsWith('/')) {
-    return router.hasRoute(target);
+    return Boolean(resolveRouteNameByCode(target))
   }
 
   const path = extractPath(target);
@@ -78,7 +84,9 @@ export function navigateToTarget(
   if (!canAccessRoute(target)) return false;
 
   if (!target.startsWith('/')) {
-    router.push({ name: target, query });
+    const routeName = resolveRouteNameByCode(target)
+    if (!routeName) return false
+    router.push({ name: routeName, query })
   } else {
     router.push({ path: extractPath(target), query });
   }

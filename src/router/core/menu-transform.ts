@@ -92,6 +92,45 @@ export function transformMadongMenus(nodes: VbenMenuNode[]): AppRouteRecord[] {
   return nodes.map((node) => convertNode(node, '', true))
 }
 
+/**
+ * 后端菜单 code 同时作为权限码，多个菜单可能共享同一 code。
+ * Vue Router 按 name 去重会覆盖同名路由，这里对同 name 不同 path 的路由追加路径后缀，
+ * 并把原始 code 保留到 meta.permissionCode，避免按 code 导航失效。
+ */
+export function dedupeRouteNames(routes: AppRouteRecord[]): AppRouteRecord[] {
+  const usedNames = new Map<string, string>()
+
+  const visit = (nodes: AppRouteRecord[]) => {
+    for (const node of nodes) {
+      if (node.name) {
+        const originalName = String(node.name)
+        const routePath = String(node.path ?? '')
+        const existingPath = usedNames.get(originalName)
+
+        if (existingPath !== undefined && existingPath !== routePath) {
+          let uniqueName = `${originalName}@${routePath}`
+          let seq = 2
+          while (usedNames.has(uniqueName)) {
+            uniqueName = `${originalName}@${routePath}#${seq}`
+            seq += 1
+          }
+          node.name = uniqueName
+          node.meta = { ...node.meta, permissionCode: originalName }
+        }
+
+        usedNames.set(String(node.name), routePath)
+      }
+
+      if (node.children?.length) {
+        visit(node.children)
+      }
+    }
+  }
+
+  visit(routes)
+  return routes
+}
+
 function toRelativePath(childPath: string, parentPath: string): string {
   if (!childPath.startsWith('/')) return childPath
   // 与父路径同前缀才能安全转相对路径，否则保留绝对路径

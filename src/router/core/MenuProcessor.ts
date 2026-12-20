@@ -10,7 +10,7 @@
 import type { AppRouteRecord } from '@/types'
 import { useUserStore } from '@/store/modules/user'
 import { useAppMode } from '#/core/composables/use-app-mode'
-import { fetchMadongMenuList } from './menu-transform'
+import { dedupeRouteNames, fetchMadongMenuList } from './menu-transform'
 import { asyncRoutes } from '../routes/asyncRoutes'
 import { RoutesAlias } from '../routesAlias'
 import { formatMenuTitle } from '#/core/utils/router'
@@ -37,7 +37,8 @@ export class MenuProcessor {
     }
 
     // 规范化路径（将相对路径转换为完整路径）
-    return this.normalizeMenuPaths(menuList)
+    // 后端菜单 code 可重复（同时作为权限码），注册前按完整路径生成唯一 route name
+    return dedupeRouteNames(this.normalizeMenuPaths(menuList))
   }
 
   /**
