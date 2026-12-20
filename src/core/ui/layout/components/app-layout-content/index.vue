@@ -14,7 +14,13 @@
       </div>
     </div>
 
-    <RouterView v-if="isRefresh" v-slot="{ Component, route }" :style="contentStyle">
+    <!-- 工作台等页面切走后 RouterView 的渲染副作用不会随路由更新，按 path 强制重建视图 -->
+    <RouterView
+      v-if="isRefresh"
+      :key="route.path"
+      v-slot="{ Component, route }"
+      :style="contentStyle"
+    >
       <!-- 缓存路由动画 -->
       <Transition :name="showTransitionMask ? '' : actualTransition" mode="out-in" appear>
         <KeepAlive :max="10" :exclude="keepAliveExclude">
