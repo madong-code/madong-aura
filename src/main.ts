@@ -91,6 +91,12 @@ async function initApplication() {
   // 业务：madong 权限指令 v-access（与 art v-auth 并存，业务代码使用）
   registerAccessDirective(app)
 
+  // 扫描插件右上角入口（import.meta.glob 扫描 src/plugin/**/header-entries.ts）
+  const { scanHeaderEntries } = await import(
+    '#/core/ui/layout/header-entry'
+  );
+  scanHeaderEntries();
+
   app.mount('#app')
 }
 

@@ -187,6 +187,9 @@
           :icon="isDark ? 'ri:sun-fill' : 'ri:moon-line'"
         />
 
+        <!-- 插件右上角入口容器（固定在用户下拉之前，独立于 aura 框架基础按钮） -->
+        <HeaderEntryRenderer />
+
         <!-- 用户头像、菜单 -->
         <AppUserMenu />
       </div>
@@ -229,6 +232,7 @@
   import TerminalDialog from '@/views/devtools/terminal/index.vue'
   import TenantSwitchModal from '@/components/tenant-switch/tenant-switch-modal.vue'
   import AppUserMenu from './widget/AppUserMenu.vue'
+  import HeaderEntryRenderer from '#/core/ui/layout/header-entry/header-entry-renderer.vue'
 
   defineOptions({ name: 'AppHeaderBar' })
 
