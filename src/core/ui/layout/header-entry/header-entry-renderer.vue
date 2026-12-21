@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { markRaw, type Component } from 'vue';
+import { useRouter } from 'vue-router';
 
 import AppIconButton from '#/core/ui/layout/basic/app-icon-button/index.vue';
 
@@ -8,11 +9,12 @@ import type { DropdownItem, HeaderEntry } from './types';
 
 defineOptions({ name: 'AuraHeaderEntryRenderer' });
 
+const router = useRouter();
 const entries = headerEntryRegistry.getVisibleEntries();
 
-function resolveIcon(icon?: string | Component): string | Component | undefined {
+function resolveIcon(icon?: string | Component): string | undefined {
   if (!icon) return undefined;
-  return typeof icon === 'string' ? icon : markRaw(icon);
+  return typeof icon === 'string' ? icon : undefined;
 }
 
 function renderBadge(entry: HeaderEntry): number | boolean {
@@ -26,7 +28,7 @@ function badgeLabel(b: number): string {
 }
 
 function handleDropdownCommand(item: DropdownItem): void {
-  item.onClick?.();
+  item.onClick?.(router);
 }
 </script>
 
@@ -35,10 +37,10 @@ function handleDropdownCommand(item: DropdownItem): void {
     <!-- button 模式 -->
     <AppIconButton
       v-if="entry.renderAs === 'button' && entry.button"
-      :icon="resolveIcon(entry.button.icon)"
+      :icon="resolveIcon(entry.button.icon)!"
       :title="entry.button.title"
       :class="['relative plugin-entry-button', entry.button.class]"
-      @click="entry.button.onClick?.()"
+      @click="entry.button.onClick?.(router)"
     >
       <!-- 红点 -->
       <span
@@ -59,9 +61,10 @@ function handleDropdownCommand(item: DropdownItem): void {
       v-else-if="entry.renderAs === 'dropdown' && entry.dropdown"
       popper-class="plugin-entry-dropdown"
       trigger="click"
+      @command="handleDropdownCommand"
     >
       <AppIconButton
-        :icon="resolveIcon(entry.dropdown.icon)"
+        :icon="resolveIcon(entry.dropdown.icon)!"
         :title="entry.dropdown.title"
         class="relative plugin-entry-button"
       />

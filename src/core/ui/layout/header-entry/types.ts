@@ -1,4 +1,5 @@
 import type { Component } from 'vue';
+import type { Router } from 'vue-router';
 
 /** 右上角插件入口 —— 类型定义 */
 export interface HeaderEntry {
@@ -29,7 +30,8 @@ export interface HeaderEntry {
   button?: {
     icon: string | Component;
     title?: string;
-    onClick?: () => void;
+    /** 点击回调，renderer 注入 router 实例，插件无需手动 useRouter() */
+    onClick?: (router: Router) => void;
     /** badge：数字显示或 true 显示红点 */
     badge?: () => number | boolean;
     class?: string;
@@ -56,7 +58,8 @@ export interface DropdownItem {
   key: string;
   label: string;
   icon?: string | Component;
-  onClick?: () => void;
+  /** 点击回调，renderer 注入 router 实例 */
+  onClick?: (router: Router) => void;
   disabled?: boolean;
   divided?: boolean;
 }
