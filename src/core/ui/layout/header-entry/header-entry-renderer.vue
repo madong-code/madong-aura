@@ -37,18 +37,18 @@ function handleDropdownCommand(item: DropdownItem): void {
       v-if="entry.renderAs === 'button' && entry.button"
       :icon="resolveIcon(entry.button.icon)"
       :title="entry.button.title"
-      :class="['plugin-entry-button', entry.button.class]"
+      :class="['relative plugin-entry-button', entry.button.class]"
       @click="entry.button.onClick?.()"
     >
       <!-- 红点 -->
       <span
         v-if="renderBadge(entry) === true"
-        class="absolute -top-0.5 right-0 size-2 rounded-full bg-danger"
+        class="absolute -top-0.5 right-0 size-2 rounded-full bg-danger pointer-events-none"
       />
       <!-- 数字 -->
       <span
         v-else-if="typeof renderBadge(entry) === 'number' && (renderBadge(entry) as number) > 0"
-        class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-white"
+        class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-white pointer-events-none"
       >
         {{ badgeLabel(renderBadge(entry) as number) }}
       </span>
@@ -63,7 +63,7 @@ function handleDropdownCommand(item: DropdownItem): void {
       <AppIconButton
         :icon="resolveIcon(entry.dropdown.icon)"
         :title="entry.dropdown.title"
-        class="plugin-entry-button"
+        class="relative plugin-entry-button"
       />
       <template #dropdown>
         <ElDropdownMenu>
