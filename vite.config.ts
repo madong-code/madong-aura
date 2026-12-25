@@ -11,6 +11,7 @@ import ElementPlus from 'unplugin-element-plus/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'fs'
+import { viteHeaderEntriesPlugin } from './build/plugins/header-entries'
 import { viteInjectAppConfigPlugin } from './build/plugins/inject-app-config'
 import { viteNitroMockPlugin } from './build/plugins/nitro-mock'
 import { viteVisualFormElementPlusPlugin } from './build/plugins/visual-form'
@@ -31,10 +32,7 @@ const ELEMENT_PLUS_COMPONENT_DIRS = fs
     if (!d.isDirectory()) return false
     // 同时存在 css 入口与 scss 源入口（useSource:true 时业务侧实际走 scss）
     return fs.existsSync(
-      path.resolve(
-        __dirname,
-        `node_modules/element-plus/es/components/${d.name}/style/css.mjs`
-      )
+      path.resolve(__dirname, `node_modules/element-plus/es/components/${d.name}/style/css.mjs`)
     )
   })
   .map((d) => d.name)
@@ -136,6 +134,7 @@ export default ({ command, mode }: { command: string; mode: string }) => {
       }
     },
     plugins: [
+      viteHeaderEntriesPlugin(process.cwd()),
       vue(),
       vueJsx(),
       tailwindcss(),

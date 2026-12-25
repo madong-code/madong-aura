@@ -61,136 +61,149 @@
       </div>
 
       <div class="flex-c gap-2.5">
-        <!-- 搜索 -->
-        <div
-          v-if="shouldShowGlobalSearch"
-          class="flex-cb w-40 h-9 px-2.5 c-p border border-g-400 rounded-custom-sm max-md:!hidden"
-          @click="openSearchDialog"
-        >
-          <div class="flex-c">
-            <AppSvgIcon icon="ri:search-line" class="text-sm text-g-500" />
-            <span class="ml-1 text-xs font-normal text-g-500">{{ $t('topBar.search.title') }}</span>
-          </div>
-          <div class="flex-c h-5 px-1.5 text-g-500/80 border border-g-400 rounded">
-            <AppSvgIcon v-if="isWindows" icon="vaadin:ctrl-a" class="text-sm" />
-            <AppSvgIcon v-else icon="ri:command-fill" class="text-xs" />
-            <span class="ml-0.5 text-xs">k</span>
-          </div>
-        </div>
-
-        <!-- 全屏按钮 -->
-        <AppIconButton
-          v-if="shouldShowFullscreen"
-          :icon="isFullscreen ? 'ri:fullscreen-exit-line' : 'ri:fullscreen-fill'"
-          :class="[!isFullscreen ? 'full-screen-btn' : 'exit-full-screen-btn', 'ml-3']"
-          class="max-md:!hidden"
-          @click="toggleFullScreen"
-        />
-
-        <!-- 国际化按钮 -->
-        <ElDropdown
-          @command="changeLanguage"
-          popper-class="langDropDownStyle"
-          v-if="shouldShowLanguage"
-        >
-          <AppIconButton icon="ri:translate-2" class="language-btn text-[19px]" />
-          <template #dropdown>
-            <ElDropdownMenu>
-              <div v-for="item in languageOptions" :key="item.value" class="lang-btn-item">
-                <ElDropdownItem
-                  :command="item.value"
-                  :class="{ 'is-selected': locale === item.value }"
-                >
-                  <span class="menu-txt">{{ item.label }}</span>
-                  <AppSvgIcon icon="ri:check-fill" v-if="locale === item.value" />
-                </ElDropdownItem>
-              </div>
-            </ElDropdownMenu>
-          </template>
-        </ElDropdown>
-
-        <!-- 通知按钮（madong 消息中心抽屉，未读数实时红点） -->
-        <AppIconButton
-          v-if="shouldShowNotification"
-          icon="ri:notification-2-line"
-          class="notice-button relative"
-          @click="openMessageDrawer"
-        >
-          <span
-            v-if="notifyStore.unreadCount.total > 0"
-            class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-white"
+        <template v-for="widget in rightWidgets" :key="widget.key">
+          <!-- 搜索 -->
+          <div
+            v-if="widget.key === 'search'"
+            class="flex-cb w-40 h-9 px-2.5 c-p border border-g-400 rounded-custom-sm max-md:!hidden"
+            @click="openSearchDialog"
           >
-            {{ notifyStore.unreadCount.total > 99 ? '99+' : notifyStore.unreadCount.total }}
-          </span>
-        </AppIconButton>
+            <div class="flex-c">
+              <AppSvgIcon icon="ri:search-line" class="text-sm text-g-500" />
+              <span class="ml-1 text-xs font-normal text-g-500">{{
+                $t('topBar.search.title')
+              }}</span>
+            </div>
+            <div class="flex-c h-5 px-1.5 text-g-500/80 border border-g-400 rounded">
+              <AppSvgIcon v-if="isWindows" icon="vaadin:ctrl-a" class="text-sm" />
+              <AppSvgIcon v-else icon="ri:command-fill" class="text-xs" />
+              <span class="ml-0.5 text-xs">k</span>
+            </div>
+          </div>
 
-        <!-- 记事本（草稿）抽屉 -->
-        <AppIconButton
-          v-if="shouldShowNotification"
-          icon="ri:file-text-line"
-          title="记事本"
-          class="notepad-button"
-          @click="openNotepadDrawer"
-        />
+          <!-- 全屏按钮 -->
+          <AppIconButton
+            v-else-if="widget.key === 'fullscreen'"
+            :icon="isFullscreen ? 'ri:fullscreen-exit-line' : 'ri:fullscreen-fill'"
+            :class="[!isFullscreen ? 'full-screen-btn' : 'exit-full-screen-btn', 'ml-3']"
+            class="max-md:!hidden"
+            @click="toggleFullScreen"
+          />
 
-        <!-- 命令终端（仅超级管理员可见，排在记事本之后） -->
-        <AppIconButton
-          v-if="showTerminalButton"
-          icon="ri:terminal-box-line"
-          title="命令终端"
-          class="terminal-button"
-          @click="openTerminalDialog"
-        />
-
-        <!-- 聊天按钮 -->
-        <AppIconButton
-          v-if="shouldShowChat"
-          icon="ri:message-3-line"
-          class="chat-button relative"
-          @click="openChat"
-        >
-          <div class="breathing-dot absolute top-2 right-2 size-1.5 !bg-success rounded-full"></div>
-        </AppIconButton>
-
-        <!-- 租户切换（仅多租户模式可见） -->
-        <AppIconButton
-          v-if="showTenantSwitch"
-          icon="ri:swap-3-line"
-          :title="$t('tenant.switch.title')"
-          class="tenant-switch-button"
-          @click="openTenantSwitch"
-        />
-
-        <!-- 设置按钮 -->
-        <div v-if="shouldShowSettings">
-          <ElPopover :visible="showSettingGuide" placement="bottom-start" :width="190" :offset="0">
-            <template #reference>
-              <div class="flex-cc">
-                <AppIconButton icon="ri:settings-line" class="setting-btn" @click="openSetting" />
-              </div>
+          <!-- 国际化按钮 -->
+          <ElDropdown
+            v-else-if="widget.key === 'language'"
+            @command="changeLanguage"
+            popper-class="langDropDownStyle"
+          >
+            <AppIconButton icon="ri:translate-2" class="language-btn text-[19px]" />
+            <template #dropdown>
+              <ElDropdownMenu>
+                <div v-for="item in languageOptions" :key="item.value" class="lang-btn-item">
+                  <ElDropdownItem
+                    :command="item.value"
+                    :class="{ 'is-selected': locale === item.value }"
+                  >
+                    <span class="menu-txt">{{ item.label }}</span>
+                    <AppSvgIcon icon="ri:check-fill" v-if="locale === item.value" />
+                  </ElDropdownItem>
+                </div>
+              </ElDropdownMenu>
             </template>
-            <template #default>
-              <p
-                >{{ $t('topBar.guide.title')
-                }}<span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.theme') }} </span
-                >、 <span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.menu') }} </span
-                >{{ $t('topBar.guide.description') }}
-              </p>
-            </template>
-          </ElPopover>
-        </div>
+          </ElDropdown>
 
-        <!-- 主题切换按钮 -->
-        <AppIconButton
-          v-if="shouldShowThemeToggle"
-          @click="themeAnimation"
-          :icon="isDark ? 'ri:sun-fill' : 'ri:moon-line'"
-        />
+          <!-- 通知按钮（madong 消息中心抽屉，未读数实时红点） -->
+          <AppIconButton
+            v-else-if="widget.key === 'notification'"
+            icon="ri:notification-2-line"
+            class="notice-button relative"
+            @click="openMessageDrawer"
+          >
+            <span
+              v-if="notifyStore.unreadCount.total > 0"
+              class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] leading-4 text-white"
+            >
+              {{ notifyStore.unreadCount.total > 99 ? '99+' : notifyStore.unreadCount.total }}
+            </span>
+          </AppIconButton>
 
-        <!-- 插件右上角入口容器（固定在用户下拉之前，独立于 aura 框架基础按钮） -->
-        <HeaderEntryRenderer />
+          <!-- 记事本（草稿）抽屉 -->
+          <AppIconButton
+            v-else-if="widget.key === 'notepad'"
+            icon="ri:file-text-line"
+            title="记事本"
+            class="notepad-button"
+            @click="openNotepadDrawer"
+          />
 
-        <!-- 用户头像、菜单 -->
+          <!-- 命令终端（仅超级管理员可见，排在记事本之后） -->
+          <AppIconButton
+            v-else-if="widget.key === 'terminal'"
+            icon="ri:terminal-box-line"
+            title="命令终端"
+            class="terminal-button"
+            @click="openTerminalDialog"
+          />
+
+          <!-- 聊天按钮 -->
+          <AppIconButton
+            v-else-if="widget.key === 'chat'"
+            icon="ri:message-3-line"
+            class="chat-button relative"
+            @click="openChat"
+          >
+            <div
+              class="breathing-dot absolute top-2 right-2 size-1.5 !bg-success rounded-full"
+            ></div>
+          </AppIconButton>
+
+          <!-- 租户切换（仅多租户模式可见） -->
+          <AppIconButton
+            v-else-if="widget.key === 'tenant-switch'"
+            icon="ri:swap-3-line"
+            :title="$t('tenant.switch.title')"
+            class="tenant-switch-button"
+            @click="openTenantSwitch"
+          />
+
+          <!-- 设置按钮 -->
+          <div v-else-if="widget.key === 'settings'">
+            <ElPopover
+              :visible="showSettingGuide"
+              placement="bottom-start"
+              :width="190"
+              :offset="0"
+            >
+              <template #reference>
+                <div class="flex-cc">
+                  <AppIconButton icon="ri:settings-line" class="setting-btn" @click="openSetting" />
+                </div>
+              </template>
+              <template #default>
+                <p
+                  >{{ $t('topBar.guide.title')
+                  }}<span :style="{ color: systemThemeColor }">
+                    {{ $t('topBar.guide.theme') }} </span
+                  >、
+                  <span :style="{ color: systemThemeColor }"> {{ $t('topBar.guide.menu') }} </span
+                  >{{ $t('topBar.guide.description') }}
+                </p>
+              </template>
+            </ElPopover>
+          </div>
+
+          <!-- 主题切换按钮 -->
+          <AppIconButton
+            v-else-if="widget.key === 'theme'"
+            @click="themeAnimation"
+            :icon="isDark ? 'ri:sun-fill' : 'ri:moon-line'"
+          />
+
+          <!-- 插件右上角入口（按 order 与内置按钮统一排序） -->
+          <HeaderEntryRenderer v-else-if="widget.entry" :entry="widget.entry" />
+        </template>
+
+        <!-- 用户头像、菜单（始终固定在最后） -->
         <AppUserMenu />
       </div>
     </div>
@@ -231,8 +244,10 @@
   import NotepadDrawer from '@/views/content/notepad/components/notepad-drawer.vue'
   import TerminalDialog from '@/views/devtools/terminal/index.vue'
   import TenantSwitchModal from '@/components/tenant-switch/tenant-switch-modal.vue'
+  import type { HeaderEntry } from '#/core/ui/layout/header-entry/types'
   import AppUserMenu from './widget/AppUserMenu.vue'
   import HeaderEntryRenderer from '#/core/ui/layout/header-entry/header-entry-renderer.vue'
+  import { headerEntryRegistry } from '#/core/ui/layout/header-entry/registry'
 
   defineOptions({ name: 'AppHeaderBar' })
 
@@ -396,6 +411,36 @@
   const openChat = (): void => {
     mittBus.emit('openChat')
   }
+
+  /** 内置按钮与插件入口统一按 order 排序（用户菜单始终固定在最后） */
+  type RightWidget = {
+    key: string
+    order: number
+    entry?: HeaderEntry
+  }
+
+  const pluginEntries = headerEntryRegistry.getVisibleEntries()
+
+  const rightWidgets = computed<RightWidget[]>(() => {
+    const list: RightWidget[] = []
+    // 与 template/admin 的 header-right 槽位顺序保持一致：
+    // 搜索 100 / 记事本 101 / 终端 102 / 设置 110 / 主题 120 / 语言 130 / 全屏 150 / 通知 160
+    if (shouldShowGlobalSearch.value) list.push({ key: 'search', order: 100 })
+    if (shouldShowNotification.value) list.push({ key: 'notepad', order: 101 })
+    if (showTerminalButton.value) list.push({ key: 'terminal', order: 102 })
+    if (shouldShowSettings.value) list.push({ key: 'settings', order: 110 })
+    if (shouldShowThemeToggle.value) list.push({ key: 'theme', order: 120 })
+    if (shouldShowLanguage.value) list.push({ key: 'language', order: 130 })
+    if (shouldShowFullscreen.value) list.push({ key: 'fullscreen', order: 150 })
+    if (shouldShowNotification.value) list.push({ key: 'notification', order: 160 })
+    // aura 特有按钮排在通知之后
+    if (shouldShowChat.value) list.push({ key: 'chat', order: 165 })
+    if (showTenantSwitch.value) list.push({ key: 'tenant-switch', order: 168 })
+    for (const entry of pluginEntries.value) {
+      list.push({ key: `plugin:${entry.id}`, order: entry.order ?? 500, entry })
+    }
+    return list.toSorted((a, b) => a.order - b.order)
+  })
 </script>
 
 <style lang="scss" scoped>

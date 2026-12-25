@@ -91,11 +91,16 @@ async function initApplication() {
   // 业务：madong 权限指令 v-access（与 art v-auth 并存，业务代码使用）
   registerAccessDirective(app)
 
-  // 扫描插件右上角入口（import.meta.glob 扫描 src/plugin/**/header-entries.ts）
+  // 加载离线图标：必须在挂载应用前完成，避免菜单图标过早发起公网请求
+  if (import.meta.env.VITE_APP_ICON_OFFLINE === 'true') {
+    await import('#/components/icon/load-offline')
+  }
+
+  // 扫描插件右上角入口（虚拟模块实时清单，刷新页面即可发现新装插件入口）
   const { scanHeaderEntries } = await import(
     '#/core/ui/layout/header-entry'
   );
-  scanHeaderEntries();
+  await scanHeaderEntries();
 
   app.mount('#app')
 }

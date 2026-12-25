@@ -1,35 +1,51 @@
 <script setup lang="ts">
-import { markRaw, type Component } from 'vue';
-import { useRouter } from 'vue-router';
+  import type { Component } from 'vue'
 
-import AppIconButton from '#/core/ui/layout/basic/app-icon-button/index.vue';
+  import { computed, markRaw } from 'vue'
+  import { useRouter } from 'vue-router'
 
-import { headerEntryRegistry } from './registry';
-import type { DropdownItem, HeaderEntry } from './types';
+  import AppIconButton from '#/core/ui/layout/basic/app-icon-button/index.vue'
 
-defineOptions({ name: 'AuraHeaderEntryRenderer' });
+  import { headerEntryRegistry } from './registry'
+  import type { DropdownItem, HeaderEntry } from './types'
 
-const router = useRouter();
-const entries = headerEntryRegistry.getVisibleEntries();
+  defineOptions({ name: 'AuraHeaderEntryRenderer' })
 
-function resolveIcon(icon?: string | Component): string | undefined {
-  if (!icon) return undefined;
-  return typeof icon === 'string' ? icon : undefined;
-}
+  const props = defineProps<{ entry?: HeaderEntry }>()
 
-function renderBadge(entry: HeaderEntry): number | boolean {
-  const badge = entry.button?.badge;
-  if (typeof badge === 'function') return badge();
-  return false;
-}
+  const router = useRouter()
+  const allEntries = headerEntryRegistry.getVisibleEntries()
+  const entries = computed(() => (props.entry ? [props.entry] : allEntries.value))
 
-function badgeLabel(b: number): string {
-  return b > 99 ? '99+' : String(b);
-}
+  // 每次响应式更新只求值一次 badge，避免模板中重复调用
+  const badgeMap = computed(() => {
+    const result = new Map<string, number | boolean>()
+    for (const entry of entries.value) {
+      const badge = entry.button?.badge
+      result.set(entry.id, typeof badge === 'function' ? badge() : false)
+    }
+    return result
+  })
 
-function handleDropdownCommand(item: DropdownItem): void {
-  item.onClick?.(router);
-}
+  function renderBadge(entry: HeaderEntry): number | boolean {
+    return badgeMap.value.get(entry.id) ?? false
+  }
+
+  function badgeLabel(b: number): string {
+    return b > 99 ? '99+' : String(b)
+  }
+
+  function resolveIcon(icon?: string | Component): string {
+    return typeof icon === 'string' ? icon : ''
+  }
+
+  function isComponentIcon(icon?: string | Component): icon is Component {
+    return !!icon && typeof icon !== 'string'
+  }
+
+  function handleDropdownCommand(item: DropdownItem): void {
+    item.onClick?.(router)
+  }
 </script>
 
 <template>
@@ -37,11 +53,16 @@ function handleDropdownCommand(item: DropdownItem): void {
     <!-- button 模式 -->
     <AppIconButton
       v-if="entry.renderAs === 'button' && entry.button"
-      :icon="resolveIcon(entry.button.icon)!"
+      :icon="resolveIcon(entry.button.icon)"
       :title="entry.button.title"
       :class="['relative plugin-entry-button', entry.button.class]"
       @click="entry.button.onClick?.(router)"
     >
+      <component
+        v-if="isComponentIcon(entry.button.icon)"
+        :is="markRaw(entry.button.icon)"
+        class="size-4"
+      />
       <!-- 红点 -->
       <span
         v-if="renderBadge(entry) === true"
@@ -64,19 +85,21 @@ function handleDropdownCommand(item: DropdownItem): void {
       @command="handleDropdownCommand"
     >
       <AppIconButton
-        :icon="resolveIcon(entry.dropdown.icon)!"
+        :icon="resolveIcon(entry.dropdown.icon)"
         :title="entry.dropdown.title"
         class="relative plugin-entry-button"
-      />
+      >
+        <component
+          v-if="isComponentIcon(entry.dropdown.icon)"
+          :is="markRaw(entry.dropdown.icon)"
+          class="size-4"
+        />
+      </AppIconButton>
       <template #dropdown>
         <ElDropdownMenu>
           <template v-for="item in entry.dropdown.items" :key="item.key">
             <el-dropdown-item v-if="item.divided" divided />
-            <el-dropdown-item
-              v-else
-              :command="item"
-              :disabled="item.disabled"
-            >
+            <el-dropdown-item v-else :command="item" :disabled="item.disabled">
               <span class="flex items-center gap-2">
                 <component
                   v-if="item.icon && typeof item.icon !== 'string'"
@@ -106,16 +129,16 @@ function handleDropdownCommand(item: DropdownItem): void {
 </template>
 
 <script lang="ts">
-import AppSvgIcon from '#/core/ui/layout/basic/app-svg-icon/index.vue';
-import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus';
+  import AppSvgIcon from '#/core/ui/layout/basic/app-svg-icon/index.vue'
+  import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
-export default {
-  components: { ElDropdown, ElDropdownMenu, ElDropdownItem, AppSvgIcon },
-};
+  export default {
+    components: { ElDropdown, ElDropdownMenu, ElDropdownItem, AppSvgIcon }
+  }
 </script>
 
 <style lang="scss" scoped>
-.plugin-entry-button {
-  // 与 aura 其他 header 按钮保持一致的间距
-}
+  .plugin-entry-button {
+    // 与 aura 其他 header 按钮保持一致的间距
+  }
 </style>

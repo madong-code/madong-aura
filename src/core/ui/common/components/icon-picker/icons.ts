@@ -1,20 +1,22 @@
-import type { Recordable } from '#/core/shared/types';
+import type { Recordable } from '#/core/shared/types'
+
+import { listIcons } from '#/core/design/icons'
 
 /**
  * 一个缓存对象，在不刷新页面时，无需重复请求远程接口
  */
-export const ICONS_MAP: Recordable<string[]> = {};
+export const ICONS_MAP: Recordable<string[]> = {}
 
 interface IconifyResponse {
-  prefix: string;
-  total: number;
-  title: string;
-  uncategorized?: string[];
-  categories?: Recordable<string[]>;
-  aliases?: Recordable<string>;
+  prefix: string
+  total: number
+  title: string
+  uncategorized?: string[]
+  categories?: Recordable<string[]>
+  aliases?: Recordable<string>
 }
 
-const PENDING_REQUESTS: Recordable<Promise<string[]>> = {};
+const PENDING_REQUESTS: Recordable<Promise<string[]>> = {}
 
 /**
  * 通过Iconify接口获取图标集数据。
@@ -25,32 +27,36 @@ const PENDING_REQUESTS: Recordable<Promise<string[]>> = {};
  */
 export async function fetchIconsData(prefix: string): Promise<string[]> {
   if (Reflect.has(ICONS_MAP, prefix) && ICONS_MAP[prefix]) {
-    return ICONS_MAP[prefix];
+    return ICONS_MAP[prefix]
   }
   if (Reflect.has(PENDING_REQUESTS, prefix)) {
-    return PENDING_REQUESTS[prefix];
+    return PENDING_REQUESTS[prefix]
   }
   PENDING_REQUESTS[prefix] = (async () => {
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 1000 * 10);
+      const controller = new AbortController()
+      const timeoutId = setTimeout(() => controller.abort(), 1000 * 10)
       const response: IconifyResponse = await fetch(
         `https://api.iconify.design/collection?prefix=${prefix}`,
-        { signal: controller.signal },
-      ).then((res) => res.json());
-      clearTimeout(timeoutId);
-      const list = response.uncategorized || [];
+        { signal: controller.signal }
+      ).then((res) => res.json())
+      clearTimeout(timeoutId)
+      const list = response.uncategorized || []
       if (response.categories) {
         for (const category in response.categories) {
-          list.push(...(response.categories[category] || []));
+          list.push(...(response.categories[category] || []))
         }
       }
-      ICONS_MAP[prefix] = list.map((v) => `${prefix}:${v}`);
+      ICONS_MAP[prefix] = list.map((v) => `${prefix}:${v}`)
     } catch (error) {
-      console.error(`Failed to fetch icons for prefix ${prefix}:`, error);
-      return [] as string[];
+      console.error(`Failed to fetch icons for prefix ${prefix}:`, error)
+      // 在线图标 API 不可达时回落到本地已注册的离线集合
+      const localIcons = listIcons('', prefix)
+      ICONS_MAP[prefix] = localIcons
+      delete PENDING_REQUESTS[prefix]
+      return localIcons
     }
-    return ICONS_MAP[prefix];
-  })();
-  return PENDING_REQUESTS[prefix];
+    return ICONS_MAP[prefix]
+  })()
+  return PENDING_REQUESTS[prefix]
 }
